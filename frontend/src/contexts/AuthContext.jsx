@@ -17,7 +17,9 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
  */
 export const AuthProvider = ({ children }) => {
     const navigate = useNavigate();
-    const [user, setUser] = useState(null);    useEffect(() => {
+    const [user, setUser] = useState(null);
+
+    useEffect(() => {
         // Retrieve token from localStorage and validate it on component mount
         const token = localStorage.getItem('token');
         if (token) {
@@ -132,8 +134,8 @@ export const AuthProvider = ({ children }) => {
                 return data.message || 'Registration failed';
             }
 
-            // Registration successful, navigate to home
-            navigate("/");
+            // Registration successful, navigate to success
+            navigate("/success");
             return null; // Success, no error message
         } catch (error) {
             return error.message || 'Network error';
